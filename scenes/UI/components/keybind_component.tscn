@@ -1,0 +1,38 @@
+[gd_scene load_steps=4 format=3 uid="uid://dssvwgmesgbyc"]
+
+[ext_resource type="Script" uid="uid://df408s12ypm3x" path="res://scenes/UI/components/keybind_component.gd" id="1_4q2ed"]
+[ext_resource type="Script" uid="uid://ptyl8vaxuu34" path="res://scenes/UI/menues/key_bind_button.gd" id="1_n51ku"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_f28y5"]
+font_size = 25
+
+[node name="keybind component" type="HBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+theme_override_constants/separation = 25
+alignment = 1
+script = ExtResource("1_4q2ed")
+action_name = "ui_up"
+
+[node name="name" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "ui_up"
+label_settings = SubResource("LabelSettings_f28y5")
+horizontal_alignment = 2
+
+[node name="key bind button 1" type="Button" parent="."]
+custom_minimum_size = Vector2(150, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Press a key"
+script = ExtResource("1_n51ku")
+
+[node name="key bind button 2" type="Button" parent="."]
+custom_minimum_size = Vector2(150, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Press a key"
+script = ExtResource("1_n51ku")
+is_scondary_action = true

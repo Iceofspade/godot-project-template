@@ -1,0 +1,63 @@
+[gd_scene load_steps=7 format=3 uid="uid://c7u6t4bf0538s"]
+
+[ext_resource type="Script" uid="uid://dngygmxa82a4q" path="res://scenes/UI/menues/settings.gd" id="1_44s3b"]
+[ext_resource type="PackedScene" uid="uid://b4itnjm3sjsfk" path="res://scenes/UI/components/volume_control.tscn" id="1_f28y5"]
+[ext_resource type="PackedScene" uid="uid://bi01mgatw82ai" path="res://scenes/UI/components/key_bindings.tscn" id="2_44s3b"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_60lrd"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(0.172833, 0.172833, 0.172833, 1)
+border_color = Color(0.172549, 0.172549, 0.172549, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_60lrd"]
+font_size = 50
+
+[sub_resource type="Theme" id="Theme_f28y5"]
+
+[node name="Settings menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_44s3b")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(685, 685)
+layout_mode = 0
+offset_left = 294.0
+offset_top = 15.0
+offset_right = 979.0
+offset_bottom = 700.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_60lrd")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(645, 645)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+text = "Settings"
+label_settings = SubResource("LabelSettings_60lrd")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer/VBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = SubResource("Theme_f28y5")
+
+[node name="volume control" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2" instance=ExtResource("1_f28y5")]
+layout_mode = 2
+
+[node name="key bindings" parent="PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer2" instance=ExtResource("2_44s3b")]
+layout_mode = 2

@@ -1,0 +1,59 @@
+[gd_scene load_steps=3 format=3 uid="uid://l1likeq4figb"]
+
+[ext_resource type="Script" uid="uid://crb2tjdwl0cpk" path="res://scenes/UI/menues/main_menu.gd" id="1_7873k"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_vqnrm"]
+font_size = 60
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7873k")
+
+[node name="Start btm" type="Button" parent="."]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 215.0
+offset_right = 590.0
+offset_bottom = 264.0
+theme_override_font_sizes/font_size = 41
+text = "Start"
+alignment = 0
+
+[node name="Settings btm" type="Button" parent="."]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 306.0
+offset_right = 593.0
+offset_bottom = 371.0
+theme_override_font_sizes/font_size = 41
+text = "Settings"
+alignment = 0
+
+[node name="Quit btm" type="Button" parent="."]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 395.0
+offset_right = 598.0
+offset_bottom = 460.0
+theme_override_font_sizes/font_size = 41
+text = "Quit"
+alignment = 0
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_right = 1282.0
+offset_bottom = 173.0
+text = "Place holder Tile"
+label_settings = SubResource("LabelSettings_vqnrm")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="button_up" from="Start btm" to="." method="_on_start_btm_button_up"]
+[connection signal="button_up" from="Settings btm" to="." method="_on_settings_btm_button_up"]
+[connection signal="button_up" from="Quit btm" to="." method="_on_quit_btm_button_up"]
